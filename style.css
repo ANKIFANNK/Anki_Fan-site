@@ -64,6 +64,12 @@ section.alt { background: var(--paper-2); }
 .r34 { aspect-ratio: 3/4; }
 figcaption { font-size: 12px; color: var(--ink-2); margin-top: 10px; }
 
+/* 数字を大きく見せる欄 */
+.big { border-left: 2px solid var(--ink); padding-left: 40px; }
+.big .num { font-family: "Noto Serif JP", serif; font-size: clamp(56px, 9vw, 112px); line-height: 1.1; color: var(--ink); margin: 0 0 8px; }
+.big .num span { font-size: .3em; margin-left: 8px; }
+.big .muted { font-size: 13px; color: var(--accent); }
+
 /* レイアウト */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .split.rev .text { order: 2; }
