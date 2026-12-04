@@ -43,9 +43,9 @@ section { padding: 120px 0; }
 section.alt { background: var(--paper-2); }
 
 /* 最初の画面: 中央に名前と本体 */
-.intro { min-height: calc(100vh - 76px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 24px 40px; }
+.intro { min-height: calc(100vh - 76px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 72px 24px 40px; }
 .intro .name { font-size: clamp(40px, 8vw, 88px); font-weight: 700; letter-spacing: .12em; line-height: 1.1; margin: 0 0 32px; padding-left: .12em; }
-.intro img { height: min(56vh, 520px); width: auto; }
+.intro img { width: min(480px, 88vw); height: auto; }
 .intro .scroll { margin-top: 28px; font-size: 12px; letter-spacing: .2em; color: var(--ink-2); text-decoration: none; }
 
 /* ヒーロー */
