@@ -320,3 +320,95 @@ footer { padding: 56px 0; border-top: 1px solid var(--line); font-size: 13px; co
 
 /* 学習機能: 画像を入れていた四角いパネルと背景はなし */
 #modes .mstage { background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+
+/* スマホ: 学習機能の 1 2 3 ボタンを1行に収める */
+@media (max-width: 520px) {
+  #modes .mtabs.on { gap: 0; flex-wrap: nowrap; }
+  .mtabs button { font-size: 12.5px; letter-spacing: 0; padding: 10px 8px 14px; white-space: nowrap; }
+  .mtabs button b { margin-right: 5px; font-size: 14px; }
+  .mtabs button::before, .mtabs button i { left: 8px; right: 8px; }
+}
+
+/* スマホ: 最初の画面の本体カルーセルを小さく(高さ 62vh→38vh、最大 560→330px) */
+@media (max-width: 860px) { .stage { height: min(38vh, 330px); } }
+
+/* 最初の画面の中身を上のバーに近づける(パソコン・スマホ共通) */
+.intro { justify-content: flex-start; padding-top: 20px; }
+
+/* スマホ: 灰色の説明文の大きさを15pxにそろえる */
+@media (max-width: 860px) {
+  .lead, .text > p:not(.note):not(.eyebrow) { font-size: 15px; line-height: 1.9; }
+}
+
+/* ---- ここから下は、スマホ(860px以下)だけに効かせる ---- */
+.lead .inl { display: none; }
+@media (max-width: 860px) {
+  /* 注意書きは説明文の最後に続けて置く */
+  .lead .inl { display: inline; font-size: 13px; color: #8a8d90; margin-left: .3em; white-space: nowrap; }
+  #modes .head .note.dsk { display: none; }
+  /* 学習機能の画像を少し小さく */
+  #modes .mstage .shot { width: 62%; }
+  /* 1 2 3 のボタンは画像の上に置く */
+  #modes .mtabs.on { margin: 0 0 14px; }
+}
+/* パソコンでは、ボタンは画像の下 */
+@media (min-width: 861px) {
+  #modes .mtabs.on { grid-row: 2; margin: 18px 0 0; }
+  #modes .mwrap { grid-row: 1; }
+  #modes .mstage .shot { width: 64%; }
+}
+
+/* スマホ: 3Dモデルを小さく(高さ 78vh→44vh、最大 800→400px) */
+@media (max-width: 860px) { .viewer3d model-viewer { height: min(44vh, 400px); min-height: 300px; } }
+
+/* バッテリー欄: パソコンでは今のまま。スマホでは「数字 → 理由(2行)→ 補足」の順にする */
+.bat-list { display: none; }
+@media (max-width: 860px) {
+  #battery .text { display: contents; }
+  #battery .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  #battery .eyebrow { order: 1; }
+  #battery h2 { order: 2; }
+  #battery .big { order: 3; margin: 26px 0 30px; padding-left: 22px; }
+  #battery .big .num { font-size: clamp(56px, 20vw, 84px); }
+  #battery .bat-dsk { display: none; }
+  #battery .bat-list { order: 4; display: block; margin: 0 0 14px; padding: 0; list-style: none; }
+  #battery .bat-list li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.9; color: var(--ink-2); }
+  #battery .bat-list li::before { content: ""; position: absolute; left: 0; top: .85em; width: 8px; height: 2px; background: var(--accent); }
+  #battery .bat-sub { order: 5; margin: 0; }
+}
+
+/* バッテリー欄(スマホ): 左にそろえる。数字の横の線はなし。説明文は詰める */
+@media (max-width: 860px) {
+  #battery .wrap, #battery .eyebrow, #battery h2 { text-align: left; align-items: flex-start; }
+  #battery .big { border-left: 0; padding-left: 0; margin: 14px 0 16px; align-self: flex-start; }
+  #battery .big .lbl { margin-bottom: 0; }
+  #battery .bat-list { margin: 0 0 6px; }
+  #battery .bat-list li { line-height: 1.7; }
+  #battery .bat-sub { line-height: 1.7; }
+}
+
+/* EXPANSION欄: パソコンは今のまま。スマホでは「見出し → 図 → 本文 → 注意書き(短く)」の順にする */
+#expand .mob { display: none; }
+@media (max-width: 860px) {
+  #expand .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  #expand .text { display: contents; }
+  #expand .eyebrow { order: 1; }
+  #expand h2 { order: 2; }
+  #expand .sync { order: 3; margin: 20px 0 22px; max-width: none; }
+  #expand .lead { order: 4; }
+  #expand .lead + .lead { margin-top: 4px; }
+  #expand .note.dsk { display: none; }
+  #expand .note.mob { order: 5; display: block; margin: 6px 0 0; }
+}
+@media (max-width: 860px) { #expand .sync { padding: 20px 14px 14px; } #expand .sync figcaption { font-size: 12px; text-wrap: balance; } }
+
+/* REWARD欄(スマホ): 見出し → イメージ画像(小さめ)→ 説明 の順にする */
+@media (max-width: 860px) {
+  #token .wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  #token .text { display: contents; }
+  #token .eyebrow { order: 1; }
+  #token h2 { order: 2; }
+  #token .wrap > div:first-child { order: 3; width: 68%; margin: 22px 0 24px; }
+  #token .lead { order: 4; }
+  #token .note { order: 5; }
+}

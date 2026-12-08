@@ -22,7 +22,6 @@
       <a href="#modes">学習機能</a>
       <a href="#design">デザイン</a>
       <a href="#token">ごほうび</a>
-      <a class="btn" href="#spec">仕様</a>
     </nav>
   </div>
 </header>
@@ -36,7 +35,6 @@
   <div class="label" id="label"></div>
   <!-- 購入ページができたら href を差し替える -->
   <a class="buy" href="#purchase">購入</a>
-  <a class="scroll" href="#top-message">SCROLL</a>
 </section>
 
 <!-- ヒーロー -->
@@ -53,8 +51,8 @@
     <div class="head">
       <p class="eyebrow">LEARNING</p>
       <h2>インプットから、<br>アウトプットまで。</h2>
-      <p class="lead">あらかじめ英単語の学習機能を、本体に内蔵。すぐに学習を始められます。<br>インプットからアウトプットまでを、この1台でカバー。</p>
-      <p class="note">(おおよそ大学受験対策用の英単語レベルです)</p>
+      <p class="lead">あらかじめ英単語の学習機能を、本体に内蔵。すぐに学習を始められます。<br>インプットからアウトプットまでを、この1台でカバー。<span class="inl">(おおよそ大学受験対策用の英単語レベルです)</span></p>
+      <p class="note dsk">(おおよそ大学受験対策用の英単語レベルです)</p>
     </div>
     <div class="mtabs" id="mtabs" role="tablist" aria-label="学習機能"></div>
     <div class="cards" id="mcards">
@@ -98,8 +96,9 @@
     <div class="text">
       <p class="eyebrow">LONG BATTERY</p>
       <h2>充電を気にしない。</h2>
-      <p class="lead">低消費電力のマイコンと、画面書き換え時しか電気を消費しない電子ペーパー。この組み合わせで、バッテリーを長く持たせます。</p>
-      <p>光らない画面は、目にもやさしく、夜の勉強にも向いています。</p>
+      <p class="lead bat-dsk">低消費電力のマイコンと、画面書き換え時しか電気を消費しない電子ペーパーっを採用。この組み合わせで、バッテリーを長く持たせます。</p>
+      <ul class="bat-list"><li>低消費電力のマイコン</li><li>書き換え時しか電気を消費しない電子ペーパーを採用。</li></ul>
+      <p class="bat-sub">光らない画面は、目にもやさしく、夜の勉強にも向いています。</p>
     </div>
     <div class="big">
       <p class="lbl">連続稼働時間</p>
@@ -116,7 +115,8 @@
       <h2>つなぐだけで<br>拡張できる。</h2>
       <p class="lead">パソコンとつなげば、更新プログラムの追加ができます。</p>
       <p class="lead">今後は、他の教科や資格のデータパックも配布する予定です。</p>
-      <p class="note">※専用の拡張ソフトは、Windows のパソコンのみ対応しています。<br>※データパックは、販売状況やご利用の規模によっては、配布しない場合があります。</p>
+      <p class="note dsk">※専用の拡張ソフトは、Windows のパソコンのみ対応しています。<br>※データパックは、販売状況やご利用の規模によっては、配布しない場合があります。</p>
+      <p class="note mob">※専用ソフトは、Windows のみ対応です。<br>※データパックの配布は、販売状況によって行わない場合があります。</p>
     </div>
     <figure class="sync" id="sync" role="img" aria-label="パソコンと ANKI_FAN をケーブルでつなぎ、データを送っているイメージ">
       <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
@@ -129,7 +129,6 @@
         <rect x="14" y="230" width="272" height="14" rx="7" fill="#16181a"/>
         <image href="assets/tool.png" x="45" y="100" width="210" height="126" preserveAspectRatio="xMidYMid meet"/>
       </svg>
-      <figcaption>パソコンとつなぐだけで、データが本体に届きます。</figcaption>
     </figure>
   </div>
 </section>
@@ -384,6 +383,8 @@
 (function(){
   var mv=document.getElementById("mv"),box=document.getElementById("v3colors");
   if(!mv||!box)return;
+  /* スマホ: 縦のスワイプはページのスクロールに使い、横のドラッグだけでモデルを回す */
+  if(matchMedia("(max-width: 860px)").matches){mv.setAttribute("touch-action","pan-y");mv.setAttribute("min-camera-orbit","auto 82deg auto");mv.setAttribute("max-camera-orbit","auto 82deg auto");}
   // [名前, 本体の色(sRGB)]  カルーセルと同じ順番
   var COL=[["ミント",[177,218,187]],["ピンク",[233,188,184]],["ラベンダー",[214,183,214]],["スカイ",[173,212,229]],
            ["ピスタチオ",[194,193,141]],["ベージュ",[205,190,157]],["オレンジ",[215,103,23]],["ブルー",[9,67,164]]];
@@ -423,7 +424,7 @@
   wrap.className="mwrap";stage.className="mstage";cards.parentNode.insertBefore(wrap,cards);
   list.forEach(function(c,i){var s=c.querySelector(".shot");stage.appendChild(s);shots.push(s);});
   wrap.appendChild(stage);wrap.appendChild(cards);
-  wrap.parentNode.insertBefore(tabs,wrap.nextSibling);
+  wrap.parentNode.insertBefore(tabs,wrap);
   cards.classList.add("tabbed");tabs.classList.add("on");
   function show(i){
     cur=i;
