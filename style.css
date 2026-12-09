@@ -50,7 +50,7 @@ section.alt { background: var(--paper-2); }
 .intro .name span { display: inline-block; color: #4aa57a; transition: color .5s; }
 .intro .name .us { opacity: .55; }
 .intro .sub { position: relative; font-size: clamp(15px, 1.9vw, 20px); font-weight: 400; letter-spacing: .3em; color: #8a8d90; margin: 12px 0 0; padding-left: .3em; }
-.intro .buy { position: relative; margin-top: 18px; padding: 11px 48px; font-size: 15px; letter-spacing: .5em; text-indent: .5em; text-decoration: none; color: var(--tc, #4aa57a); border: 1.5px solid var(--tc, #4aa57a); border-radius: 999px; background: color-mix(in srgb, var(--tc, #4aa57a) 8%, transparent); transition: color .5s, border-color .5s, background .3s; }
+.intro .buy { position: relative; margin-top: 18px; padding: 11px 40px; font-size: 15px; letter-spacing: .18em; text-indent: .18em; text-decoration: none; color: var(--tc, #4aa57a); border: 1.5px solid var(--tc, #4aa57a); border-radius: 999px; background: color-mix(in srgb, var(--tc, #4aa57a) 8%, transparent); transition: color .5s, border-color .5s, background .3s; }
 .intro .buy:hover { background: var(--tc, #4aa57a); color: var(--paper); }
 .stage { position: relative; width: min(900px, 100%); height: min(62vh, 560px); margin-top: 12px; perspective: 1200px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .stage.grab { cursor: grabbing; }
