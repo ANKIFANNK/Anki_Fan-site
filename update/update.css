@@ -1,0 +1,23 @@
+body { font-family: system-ui, "Hiragino Sans", "Yu Gothic", sans-serif; margin: 0; color: #222; background: #fafafa; }
+main { max-width: 760px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 1.6em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+.lead, .small { color: #555; } .small { font-size: .9rem; }
+section { margin-bottom: 8px; }
+#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 10px 0; }
+.card { border: 2px solid #ccc; border-radius: 6px; background: #fff; padding: 4px; text-align: center; cursor: pointer; }
+.card.sel { border-color: #1a73e8; }
+.card canvas { width: 100%; height: auto; image-rendering: pixelated; border: 1px solid #eee; }
+.card .nm { font-size: .8rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.card .btns button { font-size: .75rem; padding: 1px 6px; }
+#preview { width: 100%; max-width: 400px; border: 1px solid #999; image-rendering: pixelated; background: #fff; }
+.ctrl { display: grid; grid-template-columns: 1fr; gap: 6px; max-width: 420px; margin-top: 8px; }
+.ctrl label { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: .9rem; }
+.ctrl input[type=range] { width: 60%; } .ctrl input[type=text] { width: 60%; }
+button#build { font-size: 1.05rem; padding: 10px 18px; }
+header.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+header.top h1 { margin: .6em 0 .4em; }
+a.jump { font-size: .9rem; color: #1a73e8; text-decoration: none; white-space: nowrap; }
+a.jump:hover { text-decoration: underline; }
+html { scroll-behavior: smooth; }
+#ver-select { font: inherit; padding: 6px 8px; margin: 4px 0; min-width: 10em; }
+.detail { font-size: .8rem; color: #888; background: #f0f0f0; padding: 6px 10px; border-radius: 4px; margin: 6px 0; word-break: break-word; }

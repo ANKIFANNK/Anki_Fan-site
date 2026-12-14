@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANKI FAN 更新・追加データ作成</title>
+<link rel="stylesheet" href="update.css">
+</head>
+<body>
+<main>
+  <header class="top"><h1>更新・追加データ作成</h1><a href="#steps" class="jump">書き換えの手順 ›</a></header>
+  <p class="lead">最新のファーム・データ・あなたの画像を 1 つの <b>ANKIFAN.UPD</b> にまとめます。
+     画像は端末の外に送られず、このページの中だけで処理されます。</p>
+
+  <section>
+    <h2>1. Version</h2>
+    <p class="small">デフォルトで最新バージョンが選択されています。</p>
+    <select id="ver-select" hidden></select>
+    <p id="rel-status" class="detail">読み込み中…</p>
+    <p class="small" id="rel-manual">自動で読めないときは、リリースの zip を選んでください: <input type="file" id="rel-file" accept=".zip"></p>
+  </section>
+
+  <section>
+    <h2>2. 追加パック選択</h2>
+    <p class="small">準備中です。ここで教科や資格などの追加データパックを選べるようになります。</p>
+  </section>
+
+  <section>
+    <h2>3. 画像パネル追加 (最大 100 枚・省略可)</h2>
+    <p class="small">画像を入れると、本体のパネル画像が<b>この一覧に置き換わります</b>。前に入れた画像も、ここに残っている必要があります
+      (一覧はこのブラウザに保存されます)。解放状況は画像の番号で記録されるので、順番は変えず、追加は末尾にしてください。</p>
+    <input type="file" id="img-add" accept="image/*" multiple>
+    <div id="list"></div>
+    <div id="editor" hidden>
+      <h3 id="ed-title"></h3>
+      <canvas id="preview" width="400" height="300"></canvas>
+      <div class="ctrl">
+        <label>名前 <input type="text" id="p-name" maxlength="31"></label>
+        <label>変換 <select id="p-algo"></select></label>
+        <label>切り方 <select id="p-fit"><option value="cover">全面 (はみ出しを切る)</option><option value="contain">全体 (余白は白)</option></select></label>
+        <label>拡大 <input type="range" id="p-zoom" min="1" max="4" step="0.05"></label>
+        <label>左右位置 <input type="range" id="p-panx" min="0" max="1" step="0.01"></label>
+        <label>上下位置 <input type="range" id="p-pany" min="0" max="1" step="0.01"></label>
+        <label>明るさ <input type="range" id="p-bright" min="-1" max="1" step="0.02"></label>
+        <label>コントラスト <input type="range" id="p-contrast" min="0.2" max="3" step="0.05"></label>
+        <label>ガンマ <input type="range" id="p-gamma" min="0.3" max="3" step="0.05"></label>
+        <label>シャープ <input type="range" id="p-sharpen" min="0" max="3" step="0.1"></label>
+        <label>しきい値 <input type="range" id="p-thr" min="0" max="255" step="1"></label>
+        <label><input type="checkbox" id="p-auto"> 自動レベル</label>
+        <label><input type="checkbox" id="p-invert"> 白黒反転</label>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. データ削除</h2>
+    <p class="small">本体から消すものを選びます。準備中です。</p>
+    <label class="small"><input type="checkbox" disabled> 追加パック</label><br>
+    <label class="small"><input type="checkbox" disabled> 学習記録</label>
+  </section>
+
+  <section>
+    <h2>ファイルを作る</h2>
+    <button id="build" disabled>ANKIFAN.UPD を作ってダウンロード</button>
+    <p id="build-status" class="small"></p>
+  </section>
+
+  <section id="steps">
+    <h2>書き換えの手順</h2>
+    <ol class="small">
+      <li>本体を更新モードにします (設定 → UPDATE APP、または SELECT を押しながら電源を入れる)。画面に UPDATE MODE が出ます。</li>
+      <li>USB でつなぐと ANKIFAN というドライブが見えます。</li>
+      <li>ダウンロードした ANKIFAN.UPD を、そのドライブにコピーします。パソコン・iPhone (ファイル)・Android 共通です。</li>
+      <li>画面に UPDATE DONE と出て、自動で再起動すれば完了です。すでに入っている部分は書き直さないので、早く終わります。</li>
+    </ol>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

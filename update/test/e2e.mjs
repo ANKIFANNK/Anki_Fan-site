@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import { buildUpd } from '../updfile.js';
+import { buildPanels, PANEL_BASE_ADDR } from '../panels.js';
+import { loadRelease } from '../release.js';
+const b = fs.readFileSync(process.argv[2]);
+const r = await loadRelease(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+const imgs = [0, 1, 2].map((i) => ({ name: '画像' + i, data: new Uint8Array(15000).fill(i * 40) }));
+const payloads = [...r.data, { label: 'p', addr: PANEL_BASE_ADDR, data: buildPanels(imgs) }];
+const t = Date.now();
+const upd = buildUpd(r.firmware.subarray(0, 40000), payloads, 0xCAFEBABE, 1);
+fs.writeFileSync(process.argv[3], upd);
+console.log('built', upd.length, 'bytes', Date.now() - t, 'ms');
