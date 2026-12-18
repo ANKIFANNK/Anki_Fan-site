@@ -1,3 +1,4 @@
 ﻿撮影リスト.txt
 
-update/release/
+update/release/*
+!update/release/latest.zip
